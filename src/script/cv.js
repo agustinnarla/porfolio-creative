@@ -17,9 +17,9 @@ function cvAnimation() {
     if (!hasHover) return
 
     const hover = gsap
-        .timeline({ paused: true, defaults: { duration: 0.7, ease: "expo.out" } })
-        .to($front, { rotation: -2, y: -36, scale: 1.04 })
-        .to($back, { rotation: -10, x: -18, y: -14 }, "<")
+        .timeline({ paused: true, defaults: { duration: 0.4, ease: "expo.out" } })
+        .to($front, { rotation: -2, y: -12, scale: 1.02 })
+        .to($back, { rotation: -8, x: -8, y: -4 }, "<")
 
     $cv.addEventListener("pointerenter", () => hover.play())
     $cv.addEventListener("pointerleave", () => hover.reverse())

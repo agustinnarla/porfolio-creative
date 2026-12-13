@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components"
+import { Pause, Play } from "@lucide/astro"
 
 const rows = [
     [
@@ -24,39 +25,42 @@ const rows = [
 <section
     data-reveal
     data-skills
-    class="card col-span-1 flex min-h-[240px] flex-col py-6 sm:py-7 lg:col-span-4 lg:row-span-2 lg:min-h-0"
+    data-skills-mode="static"
+    class="card col-span-1 flex flex-col gap-4 lg:col-span-4"
 >
-    <div class="flex items-baseline justify-between px-6 sm:px-7">
+    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h2 class="card-label"><span class="num">03.</span> Stack</h2>
-        <span class="text-xs uppercase tracking-[0.14em] text-muted">Herramientas</span>
+        <div class="flex items-center gap-3">
+            <span class="t-meta text-muted">Herramientas</span>
+            <button
+                type="button"
+                hidden
+                data-skills-toggle
+                aria-pressed="false"
+                class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-control bg-white px-3 text-sm transition-colors duration-200 hover:border-ink"
+            >
+                <Pause data-skills-icon-pause size={14} aria-hidden="true" />
+                <Play data-skills-icon-play size={14} aria-hidden="true" class="hidden" />
+                <span data-skills-toggle-label>Pausar</span>
+            </button>
+        </div>
     </div>
 
-    <p class="mt-auto px-6 pt-6 text-[clamp(1.6rem,2.2vw,2.1rem)] font-semibold uppercase leading-[0.95] tracking-tight sm:px-7">
-        Front, back <span class="font-script normal-case text-accent-deep">&</span> mobile
+    <p class="t-secondary lg:mt-auto">
+        Front, back <span class="script-mark text-[1.15em] leading-none text-accent-deep">&</span> mobile
     </p>
 
-    <ul class="sr-only">
-        {rows.flat().map((skill) => <li>{skill.name}</li>)}
-    </ul>
-
-    <div
-        aria-hidden="true"
-        class="mt-4 flex flex-col gap-2.5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
-    >
+    <div data-skills-rows class="skills-rows">
         {
             rows.map((row, rowIndex) => (
-                <div data-marquee data-direction={rowIndex % 2 ? "1" : "-1"} class="flex w-max">
-                    {[0, 1].map(() => (
-                        <div data-marquee-track class="flex shrink-0 gap-2.5 pr-2.5">
-                            {row.map((skill) => (
-                                <span data-skill class="chip">
-                                    <Icon name={skill.icon} class="h-4 w-4" />
-                                    {skill.name}
-                                </span>
-                            ))}
-                        </div>
+                <ul data-marquee data-direction={rowIndex % 2 ? "1" : "-1"} class="skills-row">
+                    {row.map((skill) => (
+                        <li data-skill class="chip skill-chip">
+                            <Icon name={skill.icon} class="h-4 w-4" aria-hidden="true" />
+                            {skill.name}
+                        </li>
                     ))}
-                </div>
+                </ul>
             ))
         }
     </div>

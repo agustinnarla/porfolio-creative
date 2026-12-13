@@ -8,50 +8,50 @@ const focus = ["Relevamiento", "Análisis funcional", "Desarrollo Full Stack", "
 <section
     data-reveal
     data-about
-    class="card col-span-1 flex min-h-[460px] flex-col p-6 sm:col-span-2 sm:p-8 lg:col-span-5 lg:row-span-4 lg:min-h-0"
+    class="card col-span-1 flex flex-col gap-6 sm:col-span-2 lg:col-span-5"
 >
-    <div
-        data-about-blob
-        aria-hidden="true"
-        class="pointer-events-none absolute left-0 top-0 -z-10 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,#22d3ee_0%,#a5f3fc_45%,transparent_70%)] opacity-50 blur-2xl"
-    >
-    </div>
-
     <div class="flex flex-wrap items-center justify-between gap-3">
         <p class="card-label"><span class="num">01.</span> Sobre mí</p>
 
-        <p class="chip text-sm">
-            <span class="relative flex h-2 w-2">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70"></span>
-                <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-deep"></span>
-            </span>
+        <p class="chip whitespace-normal text-sm">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-accent-deep" aria-hidden="true"></span>
             Full Stack Developer en Próximo
         </p>
     </div>
 
-    <div class="mt-auto pt-10">
-        <h1
-            data-about-name
-            class="text-[clamp(3.5rem,7.4vw,7.75rem)] font-semibold uppercase leading-[0.82] tracking-[-0.02em]"
-        >
-            <span class="block">Agustín</span>
-            <span class="block">Arla<span class="font-script normal-case text-accent-deep">.</span></span>
-        </h1>
+    <div class="flex flex-col gap-4 lg:mt-auto">
+        <div class="relative">
+            <div
+                data-about-blob
+                aria-hidden="true"
+                class="pointer-events-none absolute -left-10 -top-8 -z-10 h-[calc(100%+3rem)] w-[85%] rounded-full bg-[radial-gradient(closest-side,#22d3ee_0%,rgb(165_243_252/0.7)_55%,transparent_100%)] opacity-40 blur-2xl"
+            >
+            </div>
+            <h1 data-about-name class="t-name">
+                <span class="sr-only">Agustín Arla</span>
+                <span data-about-name-visual aria-hidden="true" class="block">
+                    <span class="block">Agustín</span>
+                    <span class="block">Arla<span class="script-mark text-accent-deep">.</span></span>
+                </span>
+            </h1>
+        </div>
 
-        <p data-about-role class="mt-5 max-w-md text-lg leading-snug text-muted sm:text-xl">
-            <strong class="font-medium text-ink">Analista Funcional & Desarrollador Full Stack.</strong>{" "}
-            Traduzco necesidades de negocio en especificaciones claras y en producto que funciona.
-        </p>
+        <div data-about-role class="flex flex-col gap-2">
+            <p class="t-role">Analista Funcional <span class="script-mark text-[1.25em] leading-none text-accent-deep">&</span> Desarrollador Full Stack</p>
+            <p class="t-body max-w-[40ch] text-muted">
+                Traduzco necesidades de negocio en especificaciones claras y en producto que funciona.
+            </p>
+        </div>
     </div>
 
-    <div class="mt-8 flex items-end justify-between gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
             <img
                 src="/images/agusblanco.webp"
                 alt=""
-                width="48"
-                height="48"
-                class="h-12 w-12 rounded-full border border-line object-cover"
+                width="56"
+                height="56"
+                class="h-12 w-12 rounded-full border border-line object-cover sm:h-14 sm:w-14"
                 loading="lazy"
             />
             <span class="text-sm leading-tight text-muted">Córdoba,<br />Argentina</span>
@@ -59,64 +59,66 @@ const focus = ["Relevamiento", "Análisis funcional", "Desarrollo Full Stack", "
 
         <button
             type="button"
+            hidden
             data-about-open
             data-cursor="Leer"
             aria-haspopup="dialog"
-            class="group flex cursor-pointer items-center gap-2 rounded-full bg-ink py-2 pl-5 pr-2 text-paper after:absolute after:inset-0 after:content-['']"
+            class="btn-pill bg-ink text-paper after:absolute after:inset-0 after:content-[''] hover:bg-accent-deep"
         >
             Más sobre mí
-            <span class="grid h-8 w-8 place-items-center rounded-full bg-accent text-ink transition-transform duration-500 group-hover:rotate-45">
+            <span class="btn-pill__icon bg-accent text-ink">
                 <ArrowUpRight size={18} aria-hidden="true" />
             </span>
         </button>
+
+        <div data-nojs-only class="flex flex-wrap gap-2">
+            <a href="https://www.linkedin.com/in/agustinarla/" target="_blank" rel="noopener noreferrer" class="btn-solid">
+                <Icon name="simple-icons:linkedin" aria-hidden="true" size={16} />
+                LinkedIn<span class="sr-only"> (se abre en una pestaña nueva)</span>
+            </a>
+            <a href="/images/CV_Agustin_Arla_Analista_Funcional.docx.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                <FileText size={16} aria-hidden="true" />
+                Ver CV<span class="sr-only"> (PDF, se abre en una pestaña nueva)</span>
+            </a>
+        </div>
     </div>
 </section>
 
 <dialog data-about-modal class="modal" aria-labelledby="about-modal-title">
     <div data-modal-backdrop class="absolute inset-0 bg-ink/55 backdrop-blur-md"></div>
 
-    <div
-        data-modal-panel
-        class="relative m-4 max-h-[calc(100svh-2rem)] w-full max-w-4xl overflow-y-auto rounded-[1.75rem] bg-card p-6 sm:p-10"
-    >
-        <button
-            type="button"
-            data-modal-close
-            aria-label="Cerrar"
-            class="btn-round absolute right-5 top-5 z-10"
-        >
-            <X size={20} aria-hidden="true" />
-        </button>
+    <div data-modal-panel class="modal-panel max-w-4xl">
+        <div class="modal-close-bar">
+            <button type="button" data-modal-close aria-label="Cerrar" class="btn-round">
+                <X size={20} aria-hidden="true" />
+            </button>
+        </div>
 
-        <div class="grid gap-8 md:grid-cols-[220px_1fr] md:gap-10">
+        <div class="grid gap-6 p-6 pt-16 sm:p-10 md:grid-cols-[220px_1fr] md:gap-10">
             <div data-modal-stagger>
                 <img
                     src="/images/agusblanco.webp"
                     alt="Agustín Arla - Foto de perfil"
-                    width="440"
-                    height="440"
+                    width="1254"
+                    height="1254"
                     class="aspect-square w-32 rounded-2xl object-cover md:w-full"
                     loading="lazy"
                 />
                 <p class="mt-4 hidden text-sm text-muted md:block">Córdoba, Argentina</p>
             </div>
 
-            <div>
+            <div class="min-w-0">
                 <p data-modal-stagger class="card-label"><span class="num">01.</span> Sobre mí</p>
-                <h2
-                    id="about-modal-title"
-                    data-modal-stagger
-                    class="mt-3 text-4xl font-semibold uppercase leading-[0.9] tracking-tight sm:text-5xl"
-                >
+                <h2 id="about-modal-title" data-modal-stagger class="t-secondary mt-2 pr-12">
                     Agustín Arla
                 </h2>
 
-                <p data-modal-stagger class="mt-6 text-lg leading-relaxed text-muted">
+                <p data-modal-stagger class="modal-prose t-body mt-6 text-muted">
                     Analista de Sistemas con orientación funcional, con experiencia relevando requerimientos,
                     participando en el análisis funcional y el diseño de soluciones para una plataforma de gestión
                     académica de alumnos, docentes y preceptores.
                 </p>
-                <p data-modal-stagger class="mt-4 text-lg leading-relaxed text-muted">
+                <p data-modal-stagger class="modal-prose t-body mt-4 text-muted">
                     Combino visión de negocio con base técnica en desarrollo (React Native, Node.js, PostgreSQL), lo
                     que me permite traducir necesidades funcionales en especificaciones claras y dialogar de igual a
                     igual con equipos de desarrollo. Sumo formación en ciberseguridad, aportando una mirada adicional
@@ -127,12 +129,12 @@ const focus = ["Relevamiento", "Análisis funcional", "Desarrollo Full Stack", "
                     {focus.map((item) => <li class="chip text-sm">{item}</li>)}
                 </ul>
 
-                <div data-modal-stagger class="mt-8 flex flex-wrap gap-3">
+                <div data-modal-stagger class="mt-6 flex flex-wrap gap-3">
                     <a
                         href="https://www.linkedin.com/in/agustinarla/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-paper transition-colors hover:bg-accent-deep"
+                        class="btn-solid"
                     >
                         <Icon name="simple-icons:linkedin" aria-hidden="true" size={16} />
                         LinkedIn<span class="sr-only"> (se abre en una pestaña nueva)</span>
@@ -141,7 +143,7 @@ const focus = ["Relevamiento", "Análisis funcional", "Desarrollo Full Stack", "
                         href="/images/CV_Agustin_Arla_Analista_Funcional.docx.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="flex items-center gap-2 rounded-full border border-line px-5 py-3 transition-colors hover:border-ink"
+                        class="btn-outline"
                     >
                         <FileText size={16} aria-hidden="true" />
                         Ver CV<span class="sr-only"> (PDF, se abre en una pestaña nueva)</span>

@@ -35,7 +35,31 @@ const siteImage = new URL("/images/agusblanco.webp", siteUrl).href
 		<title>{siteTitle}</title>
 
 		<link rel="preload" href="/fonts/RobotoCondensed-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin />
-		<script is:inline>document.documentElement.classList.add("js")</script>
+		<script is:inline>
+			// Content is visible by default. The intro only hides it when it can run, and a
+			// failed script or a slow load can never leave the page covered.
+			;(function () {
+				var root = document.documentElement
+				root.classList.add("js")
+				if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+				try {
+					if (sessionStorage.getItem("intro-seen") === "1") root.classList.add("intro-repeat")
+					sessionStorage.setItem("intro-seen", "1")
+				} catch (e) {}
+				root.classList.add("intro")
+				function release() {
+					if (window.__introDone) return
+					root.classList.remove("intro")
+					var loader = document.querySelector("[data-loader]")
+					if (loader) loader.remove()
+					window.__introDone = true
+					window.dispatchEvent(new Event("intro:done"))
+				}
+				window.__introRelease = release
+				window.addEventListener("error", release, { once: true })
+				setTimeout(release, 3000)
+			})()
+		</script>
 		<noscript><style>[data-loader], [data-cursor-root] { display: none !important; }</style></noscript>
 
 		<script type="application/ld+json">

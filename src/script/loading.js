@@ -1,81 +1,98 @@
 import gsap from "gsap"
 import { SplitText } from "gsap/SplitText"
-import { reduced, markIntroDone } from "./motion.js"
+import { markIntroDone, skipIntro, introActive, introRepeat } from "./motion.js"
 
 gsap.registerPlugin(SplitText)
 
+/**
+ * Ink intro: name + bar, then the board. Only runs when <head> prepared it (html.intro).
+ * Up to ~1.2s on the first visit and ~0.4s on a repeat visit. Keyboard focus ends it at once.
+ * Whatever happens (finish, skip, interruption) the loader is removed, the hiding styles are
+ * cleared and markIntroDone() fires once.
+ */
 function loadingAnimation() {
+    const root = document.documentElement
     const $loader = document.querySelector("[data-loader]")
-    const $title = document.querySelector("[data-loader-title]")
-    const $subtitle = document.querySelector("[data-loader-subtitle]")
-    const $count = document.querySelector("[data-loader-count]")
-    const $bar = document.querySelector("[data-loader-bar]")
-    const $meta = document.querySelectorAll("[data-loader-meta]")
     const reveals = gsap.utils.toArray("[data-reveal]")
 
-    if (!$loader || !$title || reduced) {
+    let split
+    let tl
+    let cleaned = false
+
+    function cleanup() {
+        if (cleaned) return
+        cleaned = true
+        window.removeEventListener("keydown", onKey, true)
+        tl?.kill()
+        split?.revert()
         $loader?.remove()
-        gsap.set(reveals, { autoAlpha: 1 })
+        gsap.set(reveals, { clearProps: "opacity,visibility,transform" })
+        root.classList.remove("intro", "intro-repeat")
         markIntroDone()
+    }
+
+    function onKey(event) {
+        if (event.key === "Tab" || event.key === "Enter" || event.key === " " || event.key === "Escape") {
+            tl?.progress(1)
+            cleanup()
+            skipIntro()
+        }
+    }
+
+    if (!$loader || !introActive() || window.__introDone) {
+        cleanup()
         return
     }
 
-    // Second visit in the same tab: shorter intro
-    let seen = false
     try {
-        seen = sessionStorage.getItem("intro-seen") === "1"
-        sessionStorage.setItem("intro-seen", "1")
-    } catch {
-        // storage blocked: play the full intro
-    }
+        const $title = $loader.querySelector("[data-loader-title]")
+        const $subtitle = $loader.querySelector("[data-loader-subtitle]")
+        const $count = $loader.querySelector("[data-loader-count]")
+        const $bar = $loader.querySelector("[data-loader-bar]")
+        const $meta = $loader.querySelectorAll("[data-loader-meta]")
 
-    const loadTime = seen ? 0.5 : 1.6
+        window.addEventListener("keydown", onKey, true)
+        tl = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: cleanup })
 
-    function run() {
-        const split = SplitText.create($title, { type: "chars", mask: "chars" })
+        if (introRepeat()) {
+            // Repeat visit: the name is already on screen, just hand over (~0.4s)
+            if ($count) $count.textContent = "100"
+            gsap.set($bar, { scaleX: 1 })
+            tl.to($loader, { autoAlpha: 0, duration: 0.25, ease: "power2.out" }, 0)
+                .add(markIntroDone, 0)
+                .fromTo(reveals, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.015 }, 0.05)
+            return
+        }
+
+        // No waiting for fonts: the masks keep the glyphs tidy if the font swaps in
+        split = SplitText.create($title, { type: "chars", mask: "chars", aria: "none" })
         const counter = { value: 0 }
 
-        const tl = gsap.timeline({ defaults: { ease: "expo.out" } })
-
-        tl.from(split.chars, { yPercent: 115, duration: 1.1, stagger: 0.035 })
-            .from($subtitle, { autoAlpha: 0, y: 16, duration: 0.8 }, "-=0.8")
-            .from($meta, { autoAlpha: 0, duration: 0.6 }, "<")
+        tl.from(split.chars, { yPercent: 115, duration: 0.45, stagger: 0.015 }, 0)
+            .from([$subtitle, ...$meta], { autoAlpha: 0, y: 8, duration: 0.3 }, 0.05)
             .to(
                 counter,
                 {
                     value: 100,
-                    duration: loadTime,
+                    duration: 0.55,
                     ease: "power2.inOut",
-                    onUpdate: () => ($count.textContent = String(Math.round(counter.value))),
+                    onUpdate: () => $count && ($count.textContent = String(Math.round(counter.value))),
                 },
-                0.15
+                0
             )
-            .to($bar, { scaleX: 1, duration: loadTime, ease: "power2.inOut" }, 0.15)
-            .to(split.chars, { yPercent: -115, duration: 0.7, stagger: 0.015, ease: "expo.in" }, ">0.1")
-            .to([$subtitle, $count, $bar.parentElement, ...$meta], { autoAlpha: 0, duration: 0.4, ease: "power2.in" }, "<")
-            .to($loader, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.1, ease: "expo.inOut" }, "-=0.15")
-            .add(markIntroDone, "-=0.55")
+            .to($bar, { scaleX: 1, duration: 0.55, ease: "power2.inOut" }, 0)
+            .add(markIntroDone, 0.45)
+            .to($loader, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.45, ease: "expo.inOut" }, 0.5)
             .fromTo(
                 reveals,
-                { autoAlpha: 0, y: 70, rotation: (i) => (i % 2 ? 1.5 : -1.5) },
-                {
-                    autoAlpha: 1,
-                    y: 0,
-                    rotation: 0,
-                    duration: 1.3,
-                    stagger: 0.07,
-                    clearProps: "transform",
-                },
-                "<0.55"
+                { autoAlpha: 0, y: 32 },
+                { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.03 },
+                0.5
             )
-            .add(() => {
-                $loader.remove()
-                split.revert()
-            })
+    } catch (error) {
+        cleanup()
+        throw error
     }
-
-    // Wait for the fonts so SplitText measures the real glyphs (with a safety timeout)
-    Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1200))]).then(run)
 }
 
 export default loadingAnimation

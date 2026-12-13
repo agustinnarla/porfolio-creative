@@ -6,20 +6,28 @@ import { Copy, Check } from "@lucide/astro"
 <section
     data-reveal
     data-contact
-    class="card col-span-1 flex min-h-[240px] flex-col p-6 sm:p-7 lg:col-span-4 lg:row-span-2 lg:min-h-0"
+    class="card col-span-1 flex flex-col gap-4 lg:col-span-4"
 >
     <h2 class="card-label"><span class="num">04.</span> Contacto</h2>
 
-    <p class="mt-auto text-[clamp(2.25rem,3.4vw,3.25rem)] font-semibold uppercase leading-[0.9] tracking-tight">
-        ¿Hablamos<span class="font-script normal-case text-accent-deep">?</span>
-    </p>
+    <div class="flex flex-col gap-2 lg:mt-auto">
+        <p class="t-secondary">
+            ¿Hablamos<span class="script-mark text-[1.15em] leading-none text-accent-deep">?</span>
+        </p>
+        <a
+            data-contact-email
+            href="mailto:arlaagustin1@gmail.com"
+            class="t-body w-fit break-all font-medium underline decoration-line-strong underline-offset-4 transition-colors duration-200 select-all hover:decoration-ink"
+        >arlaagustin1@gmail.com</a>
+    </div>
 
-    <div class="mt-5 flex flex-wrap items-center gap-2.5">
+    <div class="flex flex-wrap items-center gap-2.5">
         <button
             type="button"
+            hidden
             data-copy-email
             data-cursor="Copiar"
-            class="relative flex h-11 cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-ink pl-4 pr-5 text-paper transition-colors hover:bg-accent-deep"
+            class="relative flex h-11 cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-ink pl-4 pr-5 text-paper transition-colors duration-200 hover:bg-accent-deep"
         >
             <span data-copy-default class="flex items-center gap-2">
                 <Copy size={16} aria-hidden="true" />
@@ -31,28 +39,33 @@ import { Copy, Check } from "@lucide/astro"
             </span>
         </button>
 
-        <a
-            data-magnetic
-            href="https://github.com/agustinnarla"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub (se abre en una pestaña nueva)"
-            class="btn-round h-11 w-11"
-        >
-            <Icon name="simple-icons:github" aria-hidden="true" size={18} />
-        </a>
-        <a
-            data-magnetic
-            href="https://www.linkedin.com/in/agustinarla/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn (se abre en una pestaña nueva)"
-            class="btn-round h-11 w-11"
-        >
-            <Icon name="simple-icons:linkedin" aria-hidden="true" size={18} />
-        </a>
+        <div class="flex items-center gap-2.5">
+            <a
+                data-magnetic
+                href="https://github.com/agustinnarla"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub (se abre en una pestaña nueva)"
+                class="btn-round"
+            >
+                <Icon name="simple-icons:github" aria-hidden="true" size={18} />
+            </a>
+            <a
+                data-magnetic
+                href="https://www.linkedin.com/in/agustinarla/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn (se abre en una pestaña nueva)"
+                class="btn-round"
+            >
+                <Icon name="simple-icons:linkedin" aria-hidden="true" size={18} />
+            </a>
+        </div>
     </div>
 
+    <p data-copy-error hidden class="text-sm text-muted">
+        No se pudo copiar. Seleccioná el email o tocá el enlace para escribirme.
+    </p>
     <p data-copy-status role="status" aria-live="polite" class="sr-only"></p>
 </section>
 
